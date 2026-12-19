@@ -1,0 +1,35 @@
+{
+  "documents": {
+    "northstar.txt": {
+      "N1": "Operators must require multi-factor authentication for administrator accounts.",
+      "N2": "Organizations must retain audit logs for at least 180 days.",
+      "N3": "Organizations shall encrypt backup media at rest.",
+      "N4": "Operators are required to report material incidents within 24 hours."
+    },
+    "harbor.txt": {
+      "H1": "Operators must require multifactor authentication for administrator accounts.",
+      "H2": "Organizations shall retain audit logs for at least 90 days.",
+      "H3": "Operators must report material incidents within 72 hours.",
+      "H4": "An annual recovery exercise is mandatory for each critical service."
+    },
+    "ridge.txt": {
+      "R1": "Organizations shall encrypt backup media at rest.",
+      "R2": "Operators must maintain an inventory of critical services.",
+      "R3": "Organizations must retain audit logs for at least 180 days.",
+      "R4": "Operators shall document incident response training annually."
+    }
+  },
+  "mappings": [
+    ["N1", "H1", "overlap"], ["N2", "H2", "partial"], ["N3", "R1", "overlap"],
+    ["N4", "H3", "partial"], ["N2", "R3", "overlap"], ["H2", "R3", "partial"],
+    ["N4", "R4", "unique"], ["N1", "R2", "unique"], ["H4", "R2", "unique"],
+    ["H3", "R4", "unique"], ["N3", "H1", "unique"], ["H2", "R1", "unique"]
+  ],
+  "questions": [
+    {"question": "What backup media encryption is required?", "answers": ["N3", "R1"]},
+    {"question": "What authentication is required for administrator accounts?", "answers": ["N1", "H1"]},
+    {"question": "How long do we retain audit logs?", "answers": ["N2", "H2", "R3"]},
+    {"question": "What is the cloud hosting tax rate?", "answers": []},
+    {"question": "Is an annual recovery exercise mandatory?", "answers": ["H4"]}
+  ]
+}

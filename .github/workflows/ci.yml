@@ -1,0 +1,52 @@
+name: Verify RegLens AI
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: bootstrap
+          POSTGRES_PASSWORD: ci-postgres-test-only
+          POSTGRES_DB: reglens_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd 'pg_isready -U bootstrap -d reglens_test'
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r backend/requirements.txt
+      - name: Backend tests with PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://bootstrap:ci-postgres-test-only@localhost:5432/reglens_test
+          TEST_APP_DATABASE_URL: postgresql+psycopg://reglens_app:ci-app-test-only@localhost:5432/reglens_test
+          TEST_ASSISTANT_DATABASE_URL: postgresql+psycopg://reglens_reader:ci-reader-test-only@localhost:5432/reglens_test
+          APP_DB_PASSWORD: ci-app-test-only
+          ASSISTANT_DB_PASSWORD: ci-reader-test-only
+        run: pytest backend/tests --cov=main --cov=intelligence --cov=models
+      - run: python backend/evaluate.py --output /tmp/reglens-evaluation.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run typecheck && npm run build && npm test
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run e2e
+        working-directory: frontend

@@ -1,0 +1,6 @@
+Ridge Operations Standard
+Organizations shall encrypt backup media at rest.
+Operators must maintain an inventory of critical services.
+Organizations must retain audit logs for at least 180 days.
+Operators shall document incident response training annually.
+The annex must be read as an example only.

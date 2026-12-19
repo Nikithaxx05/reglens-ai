@@ -1,0 +1,206 @@
+{
+  "run": "2026-12-19T11:30:40.371001+00:00",
+  "dataset": "synthetic three-framework benchmark v1",
+  "counts": {
+    "documents": 3,
+    "gold_criteria": 12,
+    "predicted_criteria": 12,
+    "exact_matches": 11,
+    "valid_outputs": 3,
+    "output_attempts": 3,
+    "citations": 12,
+    "mapping_labels": 12,
+    "questions": 5
+  },
+  "metrics": {
+    "baseline": {
+      "extraction_precision": 0.9166666666666666,
+      "extraction_recall": 0.9166666666666666,
+      "extraction_f1": 0.9166666666666666,
+      "citation_correctness": 1.0,
+      "json_validation_success": 1.0,
+      "mean_processing_ms": 0.8077773187930385,
+      "assistant_answer_accuracy": 0.8
+    },
+    "jaccard": {
+      "mapping_accuracy": 0.8333333333333334
+    },
+    "cosine": {
+      "mapping_accuracy": 0.75
+    }
+  },
+  "mapping_predictions": {
+    "jaccard": [
+      {
+        "left": "N1",
+        "right": "H1",
+        "expected": "overlap",
+        "score": 1.0,
+        "predicted": "overlap"
+      },
+      {
+        "left": "N2",
+        "right": "H2",
+        "expected": "partial",
+        "score": 0.7142857142857143,
+        "predicted": "overlap"
+      },
+      {
+        "left": "N3",
+        "right": "R1",
+        "expected": "overlap",
+        "score": 1.0,
+        "predicted": "overlap"
+      },
+      {
+        "left": "N4",
+        "right": "H3",
+        "expected": "partial",
+        "score": 0.625,
+        "predicted": "partial"
+      },
+      {
+        "left": "N2",
+        "right": "R3",
+        "expected": "overlap",
+        "score": 1.0,
+        "predicted": "overlap"
+      },
+      {
+        "left": "H2",
+        "right": "R3",
+        "expected": "partial",
+        "score": 0.7142857142857143,
+        "predicted": "overlap"
+      },
+      {
+        "left": "N4",
+        "right": "R4",
+        "expected": "unique",
+        "score": 0.0,
+        "predicted": "unique"
+      },
+      {
+        "left": "N1",
+        "right": "R2",
+        "expected": "unique",
+        "score": 0.0,
+        "predicted": "unique"
+      },
+      {
+        "left": "H4",
+        "right": "R2",
+        "expected": "unique",
+        "score": 0.1,
+        "predicted": "unique"
+      },
+      {
+        "left": "H3",
+        "right": "R4",
+        "expected": "unique",
+        "score": 0.0,
+        "predicted": "unique"
+      },
+      {
+        "left": "N3",
+        "right": "H1",
+        "expected": "unique",
+        "score": 0.0,
+        "predicted": "unique"
+      },
+      {
+        "left": "H2",
+        "right": "R1",
+        "expected": "unique",
+        "score": 0.0,
+        "predicted": "unique"
+      }
+    ],
+    "cosine": [
+      {
+        "left": "N1",
+        "right": "H1",
+        "expected": "overlap",
+        "score": 0.9999999999999998,
+        "predicted": "overlap"
+      },
+      {
+        "left": "N2",
+        "right": "H2",
+        "expected": "partial",
+        "score": 0.8333333333333335,
+        "predicted": "overlap"
+      },
+      {
+        "left": "N3",
+        "right": "R1",
+        "expected": "overlap",
+        "score": 1.0,
+        "predicted": "overlap"
+      },
+      {
+        "left": "N4",
+        "right": "H3",
+        "expected": "partial",
+        "score": 0.7715167498104595,
+        "predicted": "overlap"
+      },
+      {
+        "left": "N2",
+        "right": "R3",
+        "expected": "overlap",
+        "score": 1.0,
+        "predicted": "overlap"
+      },
+      {
+        "left": "H2",
+        "right": "R3",
+        "expected": "partial",
+        "score": 0.8333333333333335,
+        "predicted": "overlap"
+      },
+      {
+        "left": "N4",
+        "right": "R4",
+        "expected": "unique",
+        "score": 0.16903085094570328,
+        "predicted": "unique"
+      },
+      {
+        "left": "N1",
+        "right": "R2",
+        "expected": "unique",
+        "score": 0.0,
+        "predicted": "unique"
+      },
+      {
+        "left": "H4",
+        "right": "R2",
+        "expected": "unique",
+        "score": 0.1889822365046136,
+        "predicted": "unique"
+      },
+      {
+        "left": "H3",
+        "right": "R4",
+        "expected": "unique",
+        "score": 0.18257418583505536,
+        "predicted": "unique"
+      },
+      {
+        "left": "N3",
+        "right": "H1",
+        "expected": "unique",
+        "score": 0.0,
+        "predicted": "unique"
+      },
+      {
+        "left": "H2",
+        "right": "R1",
+        "expected": "unique",
+        "score": 0.0,
+        "predicted": "unique"
+      }
+    ]
+  }
+}

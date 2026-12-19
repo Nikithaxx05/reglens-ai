@@ -1,0 +1,6 @@
+Harbor Assurance Standard
+Operators must require multifactor authentication for administrator accounts.
+Organizations shall retain audit logs for at least 90 days.
+Operators must report material incidents within 72 hours.
+An annual recovery exercise is mandatory for each critical service.
+Teams may maintain a shared dashboard.
