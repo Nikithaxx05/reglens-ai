@@ -1,5 +1,7 @@
 # RegLens AI
 
+**[Try the live demo](https://reglens-ai-demo.onrender.com)** · Read-only workspace with synthetic sample data.
+
 RegLens AI is a compliance mapping and document intelligence workspace. It turns regulatory source documents into searchable requirements, compares requirements across frameworks, and gives reviewers the original quotations behind each suggestion.
 
 ![Dashboard with three synthetic frameworks](docs/dashboard.png)
