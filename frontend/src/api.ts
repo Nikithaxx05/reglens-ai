@@ -1,4 +1,4 @@
-export type Role = 'administrator' | 'analyst' | 'reviewer';
+export type Role = 'administrator' | 'analyst' | 'reviewer' | 'visitor';
 export type User = { id: number; email: string; role: Role };
 export type PageResult<T> = { items: T[]; total: number };
 export type Framework = { id: number; name: string };

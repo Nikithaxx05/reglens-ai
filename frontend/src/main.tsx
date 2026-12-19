@@ -25,7 +25,8 @@ function Workspace({ user, onLogout }: { user: User; onLogout: () => void }) {
     window.addEventListener('hashchange', onRoute);
     return () => window.removeEventListener('hashchange', onRoute);
   }, []);
-  const canEdit = user.role !== 'reviewer';
+  const demo = user.role === 'visitor';
+  const canEdit = user.role === 'administrator' || user.role === 'analyst';
   const visible = pages.filter(page => (page.id !== 'upload' || canEdit) &&
     (page.id !== 'accounts' || user.role === 'administrator'));
   const current = visible.find(page => page.id === route) ?? visible[0];
@@ -57,10 +58,10 @@ function Workspace({ user, onLogout }: { user: User; onLogout: () => void }) {
       <div className="sidebar-footer">Educational prototype</div>
     </aside>
     <div className="app-content">
-      <header className="topbar"><span>Regulatory intelligence</span><div className="account">
+      <header className="topbar"><span>{demo ? 'Portfolio demo · synthetic data' : 'Regulatory intelligence'}</span><div className="account">
         <span className="avatar" aria-hidden="true">{user.email.slice(0, 2).toUpperCase()}</span>
         <span className="identity">{user.email}<small>{user.role}</small></span>
-        <button aria-label="Sign out" title="Sign out" onClick={logout}><Icon name="logout"/></button>
+        {!demo && <button aria-label="Sign out" title="Sign out" onClick={logout}><Icon name="logout"/></button>}
       </div></header>
       <main className="workspace" id="workspace-main" tabIndex={-1}>
         <div className="page-head"><div><h1>{current.title}</h1><p>{current.description}</p></div>

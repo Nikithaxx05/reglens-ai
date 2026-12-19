@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: reglens-ai-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    healthCheckPath: /api/health

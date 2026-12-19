@@ -133,3 +133,9 @@ Check the staged files for API keys, passwords and private source documents befo
 ```
 
 If the destination already exists, inspect it with `/opt/homebrew/bin/gh repo view Nikithaxx05/reglens-ai --json url,visibility,defaultBranchRef` and reconcile any existing history before pushing.
+
+## Public portfolio demo
+
+The optional Render blueprint runs a read-only demo of the real FastAPI and React application. Recruiters can open the dashboard, filter criteria and mappings, inspect exact source citations, review benchmark results, and ask questions against the synthetic documents. The container builds a fresh SQLite snapshot using the application's ingestion, mapping, review and evaluation code. Public visitors can browse and ask questions without signing in. The standard Docker Compose path runs the editable PostgreSQL workspace.
+
+Deploy the repository as a Render Blueprint using `render.yaml`. The demo service requires no API keys or database credentials. Render's free web service may take a minute to wake after inactivity.

@@ -215,7 +215,8 @@ export function Mappings({ queue, user }: { queue: boolean; user: User }) {
   const { data, error, loading } = useApi<PageResult<Mapping>>('/mappings' + query({
     classification, status: queue ? 'pending' : status, offset, limit: PAGE_SIZE,
   }), revision);
-  const canReview = user.role !== 'analyst';
+  const canReview = user.role === 'administrator' || user.role === 'reviewer';
+  const canGenerate = user.role === 'administrator' || user.role === 'analyst';
   async function generate() {
     setBusy(true);
     setNotice('');
@@ -235,7 +236,7 @@ export function Mappings({ queue, user }: { queue: boolean; user: User }) {
     <div className="toolbar">
       <label>Classification<select value={classification} onChange={event => { setClassification(event.target.value); setOffset(0); }}><option value="">All classifications</option>{classifications.map(value => <option key={value}>{value}</option>)}</select></label>
       {!queue && <label>Status<select value={status} onChange={event => { setStatus(event.target.value); setOffset(0); }}><option value="">All statuses</option><option>pending</option><option>approved</option><option>rejected</option></select></label>}
-      {!queue && user.role !== 'reviewer' && <><label>Similarity method<select value={method} onChange={event => setMethod(event.target.value)}><option value="cosine">Normalized token cosine</option><option value="jaccard">Keyword Jaccard</option><option value="embedding">Local embeddings</option></select></label><button className="primary" disabled={busy} onClick={generate}>{busy ? 'Comparing…' : 'Generate mappings'}</button></>}
+      {!queue && canGenerate && <><label>Similarity method<select value={method} onChange={event => setMethod(event.target.value)}><option value="cosine">Normalized token cosine</option><option value="jaccard">Keyword Jaccard</option><option value="embedding">Local embeddings</option></select></label><button className="primary" disabled={busy} onClick={generate}>{busy ? 'Comparing…' : 'Generate mappings'}</button></>}
     </div>
     {notice && <p role="status" className="feedback">{notice}</p>}
     <Feedback error={generateError || error} loading={loading} empty={data?.total === 0 ? 'No comparisons match these filters.' : undefined}/>
